@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Открытка</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(to right, #fbc2eb, #a6c1ee);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card {
+      width: 300px;
+      height: auto;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      position: relative;
+      text-align: center;
+      padding: 20px;
+      transition: transform 0.6s;
+    }
+
+    .hidden-message {
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 0.5s ease-in-out;
+      margin-top: 30px;
+    }
+
+    .card.opened .hidden-message {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .btn {
+      margin-top: 40px;
+      padding: 10px 20px;
+      background-color: #ff8c94;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #e6676b;
+    }
+
+    .confetti {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: gold;
+      top: 50%;
+      left: 50%;
+      animation: fall 3s linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(400px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .gift {
+      margin-top: 20px;
+      background-color: #fff0f5;
+      padding: 10px;
+      border-radius: 10px;
+      animation: pulse 2s infinite;
+    }
+
+    .personal-message {
+      margin-top: 20px;
+      font-style: italic;
+      color: #555;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body> 
+
+  <div class="card" id="card">
+    <h2> привета )</h2>
+    <p>  тыкни на кнопку ниже </p>
+    <button class="btn" onclick="openCard()">Открыть открытку</button>
+
+    <div class="hidden-message" id="message">
+      <h3> Люпимая маяяяя</h3>
+      <p>хочу сказать большое спасибо что ты у мя есть, ты проста лучшее что могло со мной произойти  , я незнаю чтобы я делала без тебя , спасибо что ты дружишь со мной и впринципе что не оставляешь меня одну , ты доказательство того что подруги реально существуют)
+        <br>Люблю тя муа</p>
+
+      <div class="gift">
+        <h4>🎁 Ты просто супер вуман</h4>
+        <p> я тя обожаю проста</p>
+      </div>
+
+      <div class="personal-message">
+        <p><strong>Ты заслуживаешь только самого светлого и доброго!</strong><br>
+        Пусть каждый день будет особенным, как сегодняшний 🎈</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openCard() {
+      const card = document.getElementById('card');
+      const message = document.getElementById('message');
+      card.classList.add('opened');
+
+      // Создание конфетти
+      for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+        confetti.style.left = Math.random() * 100 + '%';
+        confetti.style.background = getRandomColor();
+        confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+        card.appendChild(confetti);
+
+        // Удалить после анимации
+        setTimeout(() => {
+          confetti.remove();
+        }, 3000);
+      }
+    }
+
+    function getRandomColor() {
+      const colors = ['#ffcc00', '#ff6699', '#66ccff', '#99ff99', '#ff9966'];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+  </script>
+
+</body>
+</html>
+
